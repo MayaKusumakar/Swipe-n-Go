@@ -75,7 +75,7 @@ Number of events saved:
 - I think if we had more clubs and events available on our app, Danny would be more likely to use Swipe-N-Go as his main way of finding campus events. He seemed to enjoy the existing features, so the main issue for him was having enough content to keep using the app.
 - Moving forward, I think we should focus more on getting clubs to post their events on our app and making sure there is a wider variety of events available for users to explore.
 
-## Interview - Joey Mai
+## Interview 3 - Joey Mai
 **Interviewer:** Haylie Tan
 **Note Taker:**
 **Interviewee:** Joey Mai
