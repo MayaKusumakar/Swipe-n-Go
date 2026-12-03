@@ -215,3 +215,67 @@ Number of events saved:
 - We initially thought the group chat feature would help address the issue of not knowing anyone at an event. However, she mentioned that she would not personally feel comfortable texting people she did not know, even though she saw how it could be helpful for others.
 - Another takeaway was that she would still use Instagram as her main way of finding events. Our app seems to be more of an additional way for her to discover events rather than something that replaces her current habits.
 - Moving forward, I think we should look more into what prevents users from actually attending the events they save. We could also improve how we recommend events based on a user's availability and location.
+
+
+
+## Interview 7 
+**Interviewer:** Anant Katiyar
+**Note Taker:** Beale
+**Interviewee:** Tej Patel
+**Date:** 12/2/2026
+**Recording:** [Recording](https://drive.google.com/file/d/1hFzZFnRGOMWYzsd59SBG8gDoRNMxt_1-/view?usp=sharing)
+
+**1. Actual usage data**
+
+Number of events swiped on:
+- Day 1: 2
+- Day 2: 1
+- Day 3: 3
+- Total: 6
+
+Number of events saved:
+- Day 1: 1
+- Day 2: 0
+- Day 3: 3
+- Total: 4
+
+**2. Pre-interview hypotheses**
+- **Pain:** Difficulty in finding events specific to UC Davis students.
+- **Promise:** Finding events in categories you're interested in, all in a single platform so you never miss out on them.
+- **Anxiety:** If the event is legit and people would actually show up.
+- **Inertia:** People use Instagram or hear about events either through a friend or seeing a flyer.
+
+**3. Actual usage**
+- He mainly used the AI feature on the Discover tab.
+- He entered his free time for the day, and the app gave him events he could directly join.
+- The app also showed him how far away each event was, so he did not have to open other apps.
+
+**4. Pain (The Push)**
+- Last week before Thanksgiving, he was looking for a study event to study for his midterm and make friends, but was unsuccessful.
+- The most difficult part was that there is no common platform to search for events.
+- He asked on Discord, but no one was sure and they told him to check Instagram. He did not find anything for that day.
+- He missed the cricket club tryouts because he found out a week late through a friend's Instagram post, even though he was free that day. The club told him to try again next year since he missed the deadline.
+
+**5. Promise (The Pull)**
+- He used the AI feature on the Discover tab and entered his free time.
+- It gave him events he could directly join, plus how far away they were.
+- He did not have to search for events himself.
+
+**6. Anxiety (The Friction)**
+- He was not sure if the events were legit since he usually uses Instagram for UC Davis events.
+- After cross-checking with Discord and Instagram, he was impressed with how well organized it was.
+
+**7. Inertia (The Status Quo)**
+- Last week, he asked people on Discord about study events.
+- He also checked Instagram Explore since clubs usually post there.
+- Neither method worked for him.
+
+**8. Comparison of results to hypotheses**
+- **Pain:** Matched our hypothesis. He struggles to find club events because there is no common platform for them, and he missed the cricket club tryouts after finding out a week late.
+- **Promise:** Partially matched our hypothesis. Having events in one place helped, but what he valued most was the AI feature finding events that fit his free time, rather than browsing by category.
+- **Anxiety:** Partially matched our hypothesis. He was unsure whether the events were legit, but he did not mention worrying about whether people would show up.
+- **Inertia:** Matched our hypothesis. He relies on Instagram and friends, and also uses Discord. He did not mention flyers.
+
+**9. Your post-interview synthesis**
+- After interviewing Tej, I was able to confirm that he struggles to find club events because there is no common platform for them, and he even missed the cricket club tryouts after finding out a week late. The AI feature on the Discover tab helped him find events that fit his free time without searching. He was hesitant at first about whether the events were legit, but after cross-checking he was impressed.
+- Yes, I believe Swipe-n-Go is solving a problem for Tej. Instead of checking Instagram and Discord with no luck, he was able to find events in one place that matched his schedule.
