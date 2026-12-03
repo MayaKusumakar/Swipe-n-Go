@@ -461,3 +461,63 @@ Number of events saved:
 **9. Your post-interview synthesis**
 - After interviewing Tej, I was able to confirm that he struggles to find club events because there is no common platform for them, and he even missed the cricket club tryouts after finding out a week late. The AI feature on the Discover tab helped him find events that fit his free time without searching. He was hesitant at first about whether the events were legit, but after cross-checking he was impressed.
 - Yes, I believe Swipe-n-Go is solving a problem for Tej. Instead of checking Instagram and Discord with no luck, he was able to find events in one place that matched his schedule.
+
+
+## Interview 10
+**Interviewer:** Beale Lopez
+**Note Taker:** 
+**Interviewee:** Faith O.
+**Date:** 12/2/2026
+**Recording:** [Recording](https://drive.google.com/file/d/1hFmu0yT130GJzSqvaWI59QVnB8U5MAyi/view?usp=drive_link)
+
+**1. Actual usage data**
+
+Number of events swiped on:
+- Day 1: 3
+- Day 2: 0
+- Day 3: 0
+- Total: 3
+
+Number of events saved:
+- Day 1: 1
+- Day 2: 0
+- Day 3: 0
+- Total: 1
+
+**2. Pre-interview hypotheses**
+- **Pain:** Finding events that are interesting and fit her free time is hard when there is no central place for doing such.
+- **Promise:** Finding events that fit her free time without having to search.
+- **Anxiety:** Not enough events that interest her.
+- **Inertia:** Word of mouth or friends she knows that are going to the event.
+
+**3. Actual usage**
+- She only used it for a day, went through all the events and never looked back.
+- Didn't use the AI function.
+
+**4. Pain (The Push)**
+- This week on Monday, event said it was 5pm but she recieved a notification that it was happening at 4pm because of a clerical error.
+- The most difficult part knowing when events were happening and finding events that haven't already happened.
+- Stressed her out a bit to think she missed the event.
+- RSVP function on the app didn't include dietary restrictons.
+
+**5. Promise (The Pull)**
+- Finding events that fit her schedule and were interesting to her.
+- It only gave events that were available and in the future. Some events really interested her.
+
+**6. Anxiety (The Friction)**
+- Even though she found a couple events, there still wasn't much variety to what she would have wanted.
+- She also went through all the events and felt no need to come back to the app after that.
+
+**7. Inertia (The Status Quo)**
+- Weekly emails telling her about events happening for her organization.
+- Liked to check out flyers when she could.
+
+**8. Comparison of results to hypotheses**
+- **Pain:** Matched our hypothesis. She often found events that had already happened or had no idea of any other events besides weekly emails she recieved.
+- **Promise:** Matched our hypothesis. Our app gave her only events that still were scheduled and that she easily know if they fit into her schedule or not.
+- **Anxiety:** Partially matched our hypothesis. She did find a couple events that she was really interested in but she also noted that there wasn't enough variety to the events and would have wanted more.
+- **Inertia:** Did not match our hypothesis. She didn't  rely on word of mouth. She relied on weekly emails from her org and alerts and notifications of when those events were happening so that she could attend.
+
+**9. Your post-interview synthesis**
+- After the interview, the pain and promise of our app seemed to align with our prediction but the inertia aspect deviated from what we expected. She was used to weekly emails from her organization as opposed to finding events from word of mouth and people she knew. A big aspect of the inertia was that she wanted to be told of a new event rather than to search for events herself.
+- No, although Faith said the app was useful for finding events, it lacked actual meaningful events for her to go to and she stopped using it as soon as she went through the current events. It also seems that our app should have more meaningful notifications so that the user can be notified when an event is added or nearing the date and time.
