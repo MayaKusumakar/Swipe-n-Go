@@ -462,6 +462,37 @@ Number of events saved:
 - After interviewing Tej, I was able to confirm that he struggles to find club events because there is no common platform for them, and he even missed the cricket club tryouts after finding out a week late. The AI feature on the Discover tab helped him find events that fit his free time without searching. He was hesitant at first about whether the events were legit, but after cross-checking he was impressed.
 - Yes, I believe Swipe-n-Go is solving a problem for Tej. Instead of checking Instagram and Discord with no luck, he was able to find events in one place that matched his schedule.
 
+## Interview 9
+Interviewee: Mark
+Interviewer: Angus
+Post-usage interview
+Pain (the push): the problem that makes them look for a solution
+**It’s hard to find clubs around campus and stay updated with their changing event schedule.**
+Promise (the pull): what they hoped your app would do for them
+**They hoped it would help them find events around campus and stay updated on the events.**
+Anxiety (the friction): what made them hesitate to use your app
+**They were not sure about what the app would provide or how it would work and who else would see these events**
+Inertia (the status quo): what they do today instead 
+**They look at tabling events at the MU and find out about events through word of mouth**
+
+
+Pain: Walk me through the last time you dealt with finding a club event. What was the worst part about it?
+
+Events would be hard to find and events would change their dates or times and it was hard to stay updates
+
+Promise: When you first opened our app, what specific outcome were you hoping it would do for you?
+**They were hoping to find club events around campus**
+Anxiety: When you saw <the AI's output>, what made you hesitate?
+**The user did not use the AI feature**
+Inertia: Walk me through the moment you decided to close our app and do it the old way. Why was the old way easier?
+**I only closed the application because I found their to be a lack of events on the app and none of them matched what I wanted to do. I just wish there were more events on the app.**
+**Focus on actual usage. Have them open your app and show you the last time they did something, then ask about that specific example. Avoid questions like "do you like my app?" or "would you use a feature that does X?", people are nice and the answers will mislead you. If someone stopped using your app, don't make them feel bad about it, just learn why.
+For Interview Notes
+The Extraction. During the interview, uncover what each of these actually is for this person.
+The Delta. After the interview, compare your hypotheses to what you learned and draw a conclusion: is your app solving a problem for this user? Why or why not?
+**Hypothesis:** Users would use the app briefly, run out of events to find or not find any events to find.
+**During the interview**: When watching them use the app to they went through the events through the list view. After briefly looking through the list view they stopped searching and quit the app. The users main friction with the app was that their was a lack of events and once they found all their apps they stopped using it.
+
 
 ## Interview 10
 **Interviewer:** Beale Lopez
