@@ -75,6 +75,77 @@ Number of events saved:
 - I think if we had more clubs and events available on our app, Danny would be more likely to use Swipe-N-Go as his main way of finding campus events. He seemed to enjoy the existing features, so the main issue for him was having enough content to keep using the app.
 - Moving forward, I think we should focus more on getting clubs to post their events on our app and making sure there is a wider variety of events available for users to explore.
 
+## Interview - Joey Mai
+**Interviewer:** Haylie Tan
+**Note Taker:**
+**Interviewee:** Joey Mai
+**Date:**
+**Recording:** [Recording](https://drive.google.com/file/d/1QizjKvURVVodtGQ2ow6_WTyLYlhyseAu/view?usp=drive_link)
+
+**1. Usage data (example statistics; pending verification)**
+
+Number of events swiped on:
+- Day 1: 18
+- Day 2: 12
+- Day 3: 7
+- Total: 37
+
+Number of events saved:
+- Day 1: 4
+- Day 2: 2
+- Day 3: 1
+- Total: 7
+
+**2. Pre-interview hypotheses**
+- **Pain:** Campus event information is scattered across Instagram, Discord, newsletters, and flyers, making it easy to miss events.
+- **Promise:** Being able to easily find events nearby that align with her interests and availability.
+- **Anxiety:** Unsure whether event information is accurate and whether she has enough information before committing to an event.
+- **Inertia:** Already used to finding events through Instagram and other social media platforms.
+
+**3. Actual usage**
+- The interviewee mainly used the Discover page to swipe through different events.
+- She was interested in finding events nearby that she could attend on her days off.
+- She found an event she was interested in, swiped right to join it, and explored the group chat feature.
+
+**4. Pain (The Push)**
+- She usually relies on social media to find out about events rather than actively looking for them.
+- She mentioned that looking at flyers around campus can be unreliable because sometimes the event has already passed by the time she sees the flyer.
+- She has missed an event before due to confusion about the timing and location.
+- Finding accurate and up-to-date information about events is one of the difficulties she faces with her current methods.
+
+**5. Promise (The Pull)**
+- When she first opened Swipe-N-Go, she was hoping to learn more about events happening nearby on her days off.
+- One event that stood out to her was Snuggle Up with the Deltas.
+- After finding the event, she swiped right to join it.
+- She also found the group chat feature useful.
+- She liked that events were displayed in chronological order, making it easier to see what was coming up.
+
+**6. Anxiety (The Friction)**
+- She was a little hesitant about whether the AI flyer scanning feature would accurately fill in all the event details.
+- However, she thought the feature was useful because it would save her time from having to manually type everything in when hosting an event.
+- She mentioned that sometimes the event title on the Discover page would cover parts of the flyer, making it difficult to read.
+- She wanted to see more information about the event before swiping right because she felt that swiping right meant she was immediately committing to the event.
+- She would have liked to learn more about an event before deciding whether or not she wanted to join.
+
+**7. Inertia (The Status Quo)**
+- Outside of Swipe-N-Go, she still mainly uses Instagram and other social media platforms to find events.
+- However, she mentioned that she still has to look through specific Instagram pages to find event information.
+- She liked that our app displayed events in chronological order, which made it easier to browse upcoming events without having to go through different club pages.
+
+**8. Comparison of results to hypotheses**
+- **Pain:** Matched our hypothesis. She relies on social media and has difficulty finding up-to-date event information, especially when looking at flyers.
+- **Promise:** Matched our hypothesis. She wanted to find nearby events that she could attend during her free time and was able to find an event she was interested in through our app.
+- **Anxiety:** Matched our hypothesis. She was concerned about the accuracy of the AI flyer scanning feature and wanted more information before committing to an event.
+- **Inertia:** Matched our hypothesis. She still uses Instagram to find events but saw the benefits of having upcoming events organized in one place.
+
+**9. Your post-interview synthesis**
+- I think our app is solving part of the problem for this interviewee. She mentioned that flyers around campus are not always reliable since some events have already passed by the time she sees them. Having events in chronological order on our app helps address this issue.
+- Something I found interesting was that she was hesitant to swipe right because she felt that she was immediately committing to an event. We intended for swiping to make finding events easier, but it seems like some users want to learn more about an event before deciding whether or not to join.
+- She also brought up an issue with the event title covering parts of the flyer on the Discover page. I think we could improve the layout and make it easier for users to see the event details before swiping.
+- She saw the benefits of the AI flyer scanning feature but was still unsure about its accuracy. I think it is important that we allow users to easily review and edit the information that the AI generates before posting an event.
+- My biggest takeaway from this interview was that our app makes it easier to discover upcoming events compared to having to look through individual Instagram pages. However, we should make the distinction between being interested in an event and actually committing to attend more clear.
+- Moving forward, I think we should focus on making event information more accessible on the Discover page and reducing the hesitation users have when swiping right.
+
 ## Interview 4 - Grace Macasaet
 **Interviewer:** Haylie Tan
 **Note Taker:** Evelyn Xiao
