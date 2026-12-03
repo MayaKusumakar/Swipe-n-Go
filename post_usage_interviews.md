@@ -79,7 +79,7 @@ Number of events saved:
 **Interviewer:** Haylie Tan
 **Note Taker:**
 **Interviewee:** Joey Mai
-**Date:**
+**Date:** 12/2/2026
 **Recording:** [Recording](https://drive.google.com/file/d/1QizjKvURVVodtGQ2ow6_WTyLYlhyseAu/view?usp=drive_link)
 
 **1. Usage data (example statistics; pending verification)**
