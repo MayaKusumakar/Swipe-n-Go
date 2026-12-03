@@ -566,3 +566,89 @@ Number of events saved:
 **9. Your post-interview synthesis**
 - After the interview, the pain and promise of our app seemed to align with our prediction but the inertia aspect deviated from what we expected. She was used to weekly emails from her organization as opposed to finding events from word of mouth and people she knew. A big aspect of the inertia was that she wanted to be told of a new event rather than to search for events herself.
 - No, although Faith said the app was useful for finding events, it lacked actual meaningful events for her to go to and she stopped using it as soon as she went through the current events. It also seems that our app should have more meaningful notifications so that the user can be notified when an event is added or nearing the date and time.
+
+## Interview 11 - Omkar
+**Interviewer:** Maya
+**Note Taker:** Angus
+**Interviewee:** Omkar
+**Date:** 12/3/2026
+**Recording:** [Recording](https://drive.google.com/file/d/1TmlWlxRaf1YQwKA2MnyJeyGVNaqyCoAn/view?usp=drive_link)
+
+**1. Actual usage data**
+
+Number of events swiped on: 8
+
+Number of events going: 5
+
+**2. Pre-interview hypotheses**
+
+My hypothesis is that the user would like the appeal of the app at the start and be excited with the different events posted, but I think there will be a lot of events shown to him that he doesn’t have interest in and will therefore have to swipe left a lot to get an event he actually wants or swipe right on events he may not actually want to attend.
+
+**3. Actual usage**
+During the interview, the user would mainly use the map and AI features to find events. He would join events he was interested in quite quickly and reject others quite quickly. His main friction was that he ran out of events very quickly and wanted more to go through. He also wanted to see more events on the map.
+
+**Interview**
+
+“Thank you for taking the time to use Swipe-N-Go over the past few days. Today, we want to understand your experience using the app and how it fits into your everyday life. There are no right or wrong answers, and we encourage you to be completely honest.
+
+Before we begin, is it okay if we audio record this interview? The recording will only be shared with our course staff.”
+
+**4. Pain (The Push)**
+- **Can you walk me through last time you dealt with trying to find a club event to attend on campus?**
+  - At the beginning of the quarter, he went to the club fair to find info
+- **Most difficult part about it?**
+  - Couldn’t find a centralized location for where what times and where each club will be.
+- **Can you recall the last time you missed an event you would have liked to attend? What happened?**
+  - Missed a resume workshop because he saw it pop up on his email one time and struggled to find more information on the details on the event.
+- It’s hard to find clubs and events around campus in a “centralized location” and have an easy way to find details of said events.
+
+**5. Promise (The Pull)**
+- **When you first opened Swipe-N-Go, what specific outcome were you hoping to get from it?**
+  - Wanted to have an app where he could view different events to go to and also find new things that he didn’t know existed before.
+- **Can you show me an event you discovered through our app that interested you, if there was one?**
+  - All the sports events. Mainly the tennis ball cricket tournament. It was a very unique combination of sports, and he wouldnt have known it was a thing or happening if it wasn’t for the app.
+- **What did you do after discovering that event?**
+  - He saw it on the map, and he signed up for it, and it brought him to a group chat which he thought was really useful.
+
+**6. Anxiety (The Friction)**
+- **Any hesitation with AI features?**
+  - No he thinks the AI features are what made the app really good.
+- **Was there anything that made you hesitate before saving an event or making plans to attend?**
+  - No he thinks it was all pretty straightforward
+- **Anything that frustrated you on the app?**
+  - Not enough events. Things are straightforward but a lack of events.
+- Not enough events. He ran out of events very quickly and thus stopped using the app.
+- Texts not delivered
+
+**7. Inertia (The Status Quo)**
+- **Can you walk me through the last time you used another method instead of our app?**
+  - Getting a group together via word of mouth for sports, uses instagram group chats that are run by UC davis or UC Davis affiliated. It is hard to do intramural and club leagues so that’s the only way they were able to do sports gets go
+- They look at the club fair for events and goes by word of mouth. Sometimes he will go on the UC davis big group chats, but not often.
+
+“Thank you for your time and honest feedback. We really appreciate your help.”
+
+**8. Comparison of results to hypotheses**
+
+**Post-usage interview**
+
+- **Pain (the push): the problem that makes them look for a solution**
+  - It’s hard to find clubs and events around campus in a “centralized location” and have an easy way to find details of said events.
+- **Promise (the pull): what they hoped your app would do for them**
+  - Wanted to have an app where he could view different events to go to all in one place, and also find new things that he didn’t know existed before.
+- **Anxiety (the friction): what made them hesitate to use your app**
+  - Not enough events. He ran out of events very quickly and thus stopped using the app.
+- **Inertia (the status quo): what they do today instead**
+  - They look at the club fair for events and goes by word of mouth. Sometimes he will go on the UC davis big group chats, but not often.
+- **Pain: Walk me through the last time you dealt with finding a club event. What was the worst part about it?**
+  - Missed a resume workshop because he saw it pop up in his email one time and struggled to find more information on the details on the event.
+
+- **Compare results to hypothesis**
+
+  After interviewing Omkar, I confirmed that he does want a centralized app or location to find events and things to do. But he eventually ran out of events on the app and he was underwhelmed by the number of events on the map. Luckily, he still did find events he was interested in and wanted to go to on our app, but he wanted their to be more.
+
+**9. Your post-interview synthesis**
+
+- **Is your app solving a problem for this user? Why or why not?**
+
+  Yes. Our app is solving the problem of not knowing where to go to find club event details. He also is very fond of the AI features and thinks they are the most useful parts of the app. He uses them almost every time he goes on the app.
+
