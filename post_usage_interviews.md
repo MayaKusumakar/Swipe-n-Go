@@ -266,7 +266,7 @@ Number of events saved:
 
 **Interviewer:** Noah W
 
-**Notetaker:**
+**Notetaker:** Beale
 
 **Interviewee:** Wen
 
@@ -465,7 +465,7 @@ Number of events saved:
 
 ## Interview 10
 **Interviewer:** Beale Lopez
-**Note Taker:** 
+**Note Taker:** Noah
 **Interviewee:** Faith O.
 **Date:** 12/2/2026
 **Recording:** [Recording](https://drive.google.com/file/d/1hFmu0yT130GJzSqvaWI59QVnB8U5MAyi/view?usp=drive_link)
