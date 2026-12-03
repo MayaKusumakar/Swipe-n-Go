@@ -75,6 +75,52 @@ Number of events saved:
 - I think if we had more clubs and events available on our app, Danny would be more likely to use Swipe-N-Go as his main way of finding campus events. He seemed to enjoy the existing features, so the main issue for him was having enough content to keep using the app.
 - Moving forward, I think we should focus more on getting clubs to post their events on our app and making sure there is a wider variety of events available for users to explore.
 
+## Interview - Taylor Ueda
+
+**Interviewer:** Evelyn Xiao
+
+**Notetaker:** Noah Wong
+
+**Interviewee:** Taylor Ueda
+
+**Date:** 12/2/26
+
+**Number of events swiped on:** ~21
+
+**Number of events saved:** ~3
+
+**1. Hypotheses for their pain, promise, anxiety, and inertia (based off user data)**
+
+- Based on user data, my hypothesis for Taylor is that he is interested in meeting others on campus and is seeking a solution to help him do so. Since he discovers events through word of mouth and social media, there is some existing friction. I do believe that Swipe-n-Go’s UI will be a great appeal and will overcome this for him.
+
+**2. Pain, promise, anxiety, and inertia**
+
+- **Pain:**
+
+  Last time they tried to find a club was through the involvement fair and tried to look for a social club but experienced scheduling conflicts or did not find clubs that he was interested in. Also, the involvement fair was a one time thing – for a few hours and once a year, so he was not able to interact with clubs he was interested in. Has missed an event that he wanted to attend early in the quarter for the AI collective club due to scheduling conflicts and hearing the problem too late.
+
+- **Promise:**
+
+  Was hoping to find club events and smaller clubs that are not as well known that he may still be interested in. Was able to successfully find an interesting event (CS meet and eat) with our app. Helped him discover more clubs with the different club categories on the discover page.
+
+- **Anxiety:**
+
+  Ran out of clubs to explore, but was understanding. Hesitated to save or attend a club event due to slight anxiety due to the auto connection to our club group chat features that notified others of a new person joining.
+
+- **Inertia:**
+
+  Old way of using club directory had more clubs present, but it was all the clubs at once. Left Swipe-n-Go due to the lack of club options/ran out of clubs to look through and explore.
+
+**3. Post-interview synthesis**
+
+- **Compare results to hypothesis**
+
+  After interviewing Taylor, I am able to say that he aligned with my hypothesis as he attempted to participate in club events but struggled to find some that find fit in his schedule. The app was able to help him discover more clubs in an organizational manner. There was an anxiety that we had not considered where some people may not like being automatically noticed in our group chat feature.
+
+- **Is your app solving a problem for this user? Why or why not?**
+
+  Yes, I would say that our app is solving a problem for Taylor as he was able to accomplish his goal of finding clubs easier. He also ran into the issue of running out of clubs to explore, but once again, with more clubs available on the app, I am confident that he would make the switch.
+
 ## Interview 3 - Joey Mai
 **Interviewer:** Haylie Tan
 **Note Taker:**
@@ -216,7 +262,143 @@ Number of events saved:
 - Another takeaway was that she would still use Instagram as her main way of finding events. Our app seems to be more of an additional way for her to discover events rather than something that replaces her current habits.
 - Moving forward, I think we should look more into what prevents users from actually attending the events they save. We could also improve how we recommend events based on a user's availability and location.
 
+## Interview 5 - Wen
 
+**Interviewer:** Noah W
+
+**Notetaker:**
+
+**Interviewee:** Wen
+
+**Date:** 12/2/26
+
+**Number of events swiped on:** ~13
+
+**Number of events saved:** ~2
+
+**1. The Hypothesis**
+
+**We saw that the interviewee created a basic account and signed up for the Test Event. We hypothesize that the user was experimenting with the app to try out the Explore and Discover features; however, their problem was not significant enough to convince them to use the app without the prior intention to. We also predict that the end of quarter timing also reduced the ‘push’ that this social app is based on. Overall, we believe that using the app is highly reliant on the user’s free time and availability; therefore, without the major Pain points that come from having the free time to look for things to do on campus, we would assume that use of the app will decrease as well as likelihood to stop using the app mid-action would increase.**
+
+**2. The Extraction**
+
+- Phase 1: The Setup (lower the stakes) - DONE
+  - **I would like to preface by saying that we are not testing you, we are testing the app. Any feedback or critiques that come from the interview are invaluable to our team**.
+- Phase 2: Pain (the push) - DONE
+  - **Walk me through the last time you were looking for something to do around campus. What was the worst part about it?**
+  - **In a previous lecture we discussed the importance of pre-event familiarity like in chat features, did you find that this was a factor that affected your experience with the app? If so, how? (If not, why not?)**
+- Phase 3: Promise (the pull) - DONE
+  - **When you first opened our app, what specific outcome were you hoping it would do for you?**
+- Phase 4: Anxiety (the friction) - DONE
+  - **When you saw your provided event results (summaries, interests, etc.) and the host functionalities, what/if anything made you hesitate?**
+  - **We noticed that your project, ‘Alongside’, shares a similar goal of bringing UCD students together based on a shared interest/context (yours based on classes and ours clubs). Were there any similarities you noticed when using our app, and what are some insights you believe could benefit them both?**
+- Phase 5: Inertia (the status quo) -
+  - **Walk me through the moment you decided to close our app and do it the old way. Why was the old way easier?**
+  - **While you were using the app, what would you say was the main factor that prevented it from feeling like this app was solving the intended problem?**
+
+**3. Interview Notes**
+
+For each interview include:
+
+- Their answer to the PAIN
+  - **Typically, when I’m looking for things to do on campus, I don’t really consider how to find events. It’s usually my friends telling me “oh there’s stuff going on downtown”, or my friends are planning events. Otherwise, I rarely use posters, flyerboards, and other things on campus.**
+  - **Usually goes along with plans made within their social network.**
+  - **I think it was really interesting to see a chat option when you swipe for an event. Once you're listed, you have access to open up that chat with a button. I thought it was really cool that you have the option to chat with people that RSVP’d. However, if you are the first person to join the event or the chat is kinda dry it’s hard to open up. There is a social thing there as well, but it's definitely probably easier than going there and meeting people in person to break the ice then and there. It’s on a phone so it’s easier.**
+- Their answer to the PROMISE
+  - **Interviewee asked whether you were able to friend people through the app. They stated that if you have friends who use the app it would be nice to see which events they are going to as well. Discussed how there isn’t a built-in friends list, and how you were able to click on user profiles directly to see what events they are going to if their profile is public. The interviewee elaborated stating that they thought you couldn’t click people’s profiles because he tried selecting their profile from within the RSVP ‘Group Chat’ instead of the ‘Who’s Going’ section in the event description.**
+  - **Upon first opening the app, I was hoping that the app wouldn’t just help with finding events but incentivize you to go to events. Whether it be through breaking the ice, I would hope that the event helps students to try new things and meet new people. This functionality would be especially important in a college town or on a college campus where meeting new friends is a major part of the experience.**
+  - **Interviewee asked if, after selecting your interests upon first opening the app, whether you were only able explore activities of other interests through the filters at the top of the Discover menu. Discussed the AI ‘I’m free’ feature for searching for events based on availability and theme.**
+- Their answer to the ANXIETY
+  - **A main point of anxiety is finding the incentive to engage with others in the listed events. User states that points of friction like empty chats and lack of known friends contribute to this initial hesitation to put yourself out there.**
+  - **Generally, there were no event results/summaries/features that caused hesitation. Within the screens the interviewee engaged with, everything appeared to be self-explanatory (especially if you’ve seen people use Tinder or used Tinder yourself). The interviewee went on to explain their understanding of the swiping features and the graphics that accompanied it.**
+  - **The user stated that the app didn’t feel like it was very populated with events when they used it. The interviewee stated that this appeared to be more of an issue with the app not being fully pushed out yet as opposed to being an intrinsic problem with the app itself.**
+- Their answer to the INERTIA
+  - **The fact that the app being in beta made me decide to close the app. Since the app feels like it’s in its testing phase and doesn't have many real events, I’m less interested in using it to search for things. However, once the app is populated with more activities I would use it to search for things that are going on.**
+
+**4. The Delta**
+
+**While we initially hypothesized that there was a lack of push to use the app due to finals, less available club events, and the testers simply experimenting with the features we found that this was related but not the entire situation. It seems that the user believed that the app was capable of effectively presenting relevant activities in an intuitive way; however, it felt as though the app were still too unpopulated to present enough meaningful solutions to this problem. Whether due to the lack of being presented with relevant real events or the hesitation to engage in completely empty chats, the app could have benefitted from feeling more lived-in. From the questions posed by the tester, there was a noticeable pattern of wanting to expand outward from an established social circle. With the desire for the ability to friend other users and the hesitance to jump into an unfamiliar group chat, it feels like a valuable area of improvement to the app would be introducing a steady onboarding process that links you up with existing friends and encourages you to explore new things. Implementing such a change could range from small adjustments like allowing people to check profiles in the Group Chat and send Friend Requests to an introductory mode that guides you to adding friends from existing socials and gradually pushing you to try unfamiliar things.**
+
+---
+
+## Interview 6 - Navin
+
+**Interviewer:** Noah W
+
+**Notetaker:**
+
+**Interviewee:** Navin
+
+**Date:** 12/2/26
+
+**Number of events swiped on:** ~8
+
+**Number of events saved:** ~2
+
+**1. The Hypothesis**
+
+**We observed that the interviewee filled out their profile, selected their interests, then joined and left an Event. We hypothesized that this was an attempt to try out the different features of the app, but the lack of relevant events made the process of following-through seem less appealing. Additionally, we could predict that some of the AI features felt redundant or unnecessary (especially the Host creation ones) when the impression was that the app served as more of a compelling proof of concept than a full-fledged platform to engage with. Thus, we believe that the app solves the guest-side problem of broadcasting relevant club events to students; however, the unpopulated state of the app reduces the incentive to fully engage with the app and its events.**
+
+**2. The Extraction**
+
+- Phase 1: The Setup (lower the stakes) -
+  - **I would like to preface by saying that we are not testing you, we are testing the app. Any feedback or critiques that come from the interview are invaluable to our team**.
+- Phase 2: Pain (the push) -
+  - **Walk me through the last time you were looking for something to do around campus. What was the worst part about it?**
+- Phase 3: Promise (the pull) -
+  - **When you first opened our app, what specific outcome were you hoping it would do for you?**
+  - **We saw that your team ended up creating a similar kind of flyer scanning and broadcasting project. Based on experience working on your own project, were there any large similarities or differences in our implementations that you noticed?**
+- Phase 4: Anxiety (the friction) -
+  - **When you saw your provided event results (summaries, interests, etc.) and the host functionalities, what/if anything made you hesitate?**
+  -
+- Phase 5: Inertia (the status quo) -
+  - **While you were using the app, what would you say was the main factor that prevented it from feeling like this app was solving the intended problem?**
+
+**3. Interview Notes**
+
+- Their answer to the PAIN
+
+**Finding Club info is difficult.**
+
+**Follow up at club fairs is difficult because there are so many clubs. Factors like the confusing layout, brief conversation windows, and challenges with contacting the clubs afterwards make the process of getting engaged on campus more strenuous.**
+
+**Main areas of friction:**
+
+**Intro meetings that don’t provide much heads up**
+
+**difficulty finding clubs with relevant interests,**
+
+**Not going to those followups due to increasing commitment of the task**
+
+**Overall difficulties revolved around the lack of notice, scattered info, and frenzy**
+
+- Their answer to the PROMISE
+
+**Was able to input interests, and filter by interests, find specific things without jumping through a bunch of hurdles/channels to find things he is interested in. Easy to see connected instagrams of organizers, clear to see the event details.**
+
+**Follow-up when asked about the worst part of the experience:**
+
+**1. The CS meet and greet with faculty, noticed that clicking the link didn’t redirect to the**
+
+**google form. Ended up going to the uc davis website to find the event.**
+
+**2. When first clicking around, he wasn't sure of whether swiping effectively meant signing up for the event or saving it for the future. Eventually, he figured out how the swiping functionality worked and located the ‘Bookmark’ button through exploration of the app.**
+
+- Their answer to the EXTRACTION
+
+**Events seemed relevant, all the filters did a good job of categorizing them. He didn’t try the “When are you free?” feature since he wasn’t sure what its purpose or what it would output. The actual info on the app seems accurate and helpful to find the details of the event. Had no issues with the event summaries, interest filtering, or sign up processes.**
+
+**Good job at recommending things, and good at helping you find things.**
+
+- Their answer to the INERTIA
+
+**Didn’t engage with the chat feature much. He would've liked more variety in the events. Many of the events are pretty soon, after logging into the app, would appreciate more events later in the future.**
+
+**4. The Delta**
+
+**Based on the personal accounts provided in this interview, we found that our hypothesis was correct in some areas but insufficient in others. The observably low population of varied events on the app did make the process of fully engaging with deeper features like chats and “When are you free” seem less appealing; however, some important notes were made about how far into the future the events were scheduled for. It seems that many of the issues brought up by the interviewee were addressed by the app namely: ease of following-up, organization, information consolidation, and navigation based on interests.**
+
+**We believe that the app provides a strong and approachable platform for addressing the original problem; however, we believe that it falls short in its current iteration. Adding polish to some of the actions and more clarity to a few of the AI features would be valuable additions to the project; however, making sure to provide the user with an experience that incentivizes them to leverage the existing functionalities to explore their interests and be connected with others on campus remains the more involved task.**
 
 ## Interview 7 
 **Interviewer:** Anant Katiyar
