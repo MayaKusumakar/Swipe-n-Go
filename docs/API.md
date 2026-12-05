@@ -490,6 +490,32 @@ Code: `backend/api/events.py` (routes and validation), `services/event_service.p
 
 ---
 
+## Push notifications
+
+Real iPhone notifications, also when the app is closed, through Apple's push service (APNs). The server sends one when:
+- someone writes in a plan's group chat: to the host and approved guests, except the sender (title: the plan, body: `"Maya: See you at 7!"`). Join and leave lines don't push, and resending a message with the same `client_id` doesn't push twice.
+- a new event is posted: to accounts whose interests include its category, except the host (title: `"New Club Sports event"`, body: `"Pickup soccer · Sat, Dec 6 at 7:00 PM"`, Davis time). At most 300 accounts per event.
+
+Next to the alert the payload has `"type": "message" | "event"` and `"event_id"`, so the app opens that chat or event when the notification is tapped.
+
+Push is off unless the server has an APNs key (`APNS_AUTH_KEY` and `APNS_KEY_ID`, see `infra/README.md`). Without one the endpoints below still save everything and answer `push_enabled: false`. Sending is best effort: a failed push is logged and never fails the message or event. Tokens APNs says are no longer valid (`410`, `BadDeviceToken`, `Unregistered`) are deleted.
+
+### PUT /api/me/devices/\<token\>
+
+Registers this phone for the signed-in account. `token` is the APNs device token in hex. Body: `{"environment": "production"}` (TestFlight and App Store builds) or `"sandbox"` (builds run from Xcode); default `"production"`. A phone that signs in to another account moves to that account.
+
+Response `200`: `{"token": "…", "environment": "production", "push_enabled": true}`. Errors: `400 invalid_device`.
+
+### DELETE /api/me/devices/\<token\>
+
+This phone stops getting the account's pushes (signing out, or notifications turned off in the app). Only removes a phone registered to the signed-in account. Response `200`: `{"removed": true | false}`.
+
+### PUT /api/me/interests
+
+Body: `{"interests": ["sports", "tech"]}`: the categories from the app's profile, up to 20 lowercase names. Replaces the saved list and is kept across sign-ins. Response `200`: `{"interests": [...]}`. Errors: `400 invalid_interests`.
+
+Storage: `Device` entities keyed by token (`user_id`, `environment`, `updated_at`; looking up an account's phones is a query on `user_id`). Interests are a list property on `User`, indexed, so "who picked sports" is one keys-only query. Code: `backend/api/notifications.py`, `services/push_service.py`, `repositories/device_repository.py`.
+
 ## Experimental (off by default, not part of the stable API)
 
 These routes **don't exist** unless the server is started with the `EXPERIMENTS` variable naming them (comma-separated). With it unset, which is the default and how `app.yaml` deploys, they answer `404 not_found` like any unknown route. Clients shouldn't depend on them until the team moves them into the sections above. Code: `backend/experimental/`, tests: `backend/tests/test_experimental.py`.

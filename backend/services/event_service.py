@@ -47,9 +47,11 @@ _STORE_ERRORS = (GoogleAPIError, GoogleAuthError, OSError)
 
 
 class EventService:
-    def __init__(self, repository, clock=_utc_now):
+    def __init__(self, repository, clock=_utc_now, notifier=None):
         self._repository = repository
         self._clock = clock
+        # services/push_service.NotificationService, or None (tests, push off).
+        self._notifier = notifier
 
     @property
     def repository(self):
@@ -78,7 +80,17 @@ class EventService:
                 raise DuplicateEventError(event.id)
         except _STORE_ERRORS as e:
             raise ServiceUnavailableError("Event store unavailable") from e
+        self._notify(lambda n: n.event_created(event))
         return event
+
+    def _notify(self, push):
+        """Push notifications are best effort: the event or message is already saved."""
+        if self._notifier is None:
+            return
+        try:
+            push(self._notifier)
+        except Exception:  # noqa: BLE001
+            logging.exception("Couldn't send push notifications")
 
     def delete_event(self, event_id, user):
         """The host deletes their event, with its attendees and cover. Everyone who had joined
@@ -261,7 +273,15 @@ class EventService:
         result = self._store(self._repository.add_message, message)
         if result is None:
             raise NotFoundError("event")
+        saved, created = result
+        if created:
+            self._notify(lambda n: n.message_posted(event, saved, self._chat_member_ids(event)))
         return result
+
+    def _chat_member_ids(self, event):
+        """The host and approved guests: who's in the plan's chat."""
+        attendees = self._store(self._repository.list_attendees, event.id)
+        return [event.host_id] + [a.id for a in attendees if a.status == APPROVED]
 
     def _message(self, event_id, sender_id, sender_name, text, **fields):
         now = self._clock()

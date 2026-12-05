@@ -13,6 +13,8 @@ CANCELLED_KIND = "CancelledEvent"
 # A plan's group chat: messages are child entities of their event (GET/POST /api/events/<id>/messages).
 MESSAGE_KIND = "Message"
 USER_KIND = "User"
+# A phone that gets push notifications, keyed by its APNs device token (PUT /api/me/devices/<token>).
+DEVICE_KIND = "Device"
 
 # Message.kind values.
 MESSAGE_TEXT = "text"
@@ -327,6 +329,9 @@ class User:
     display_name: str | None = None
     # Events saved for later, newest last. Kept on the account so every device sees them.
     saved_event_ids: list[str] = field(default_factory=list)
+    # Categories picked in the app's profile ("sports", "tech", ...). Indexed, so a new event can find
+    # who to notify (PUT /api/me/interests).
+    interests: list[str] = field(default_factory=list)
 
     @property
     def shown_name(self):
@@ -343,6 +348,7 @@ class User:
             last_sign_in_at=entity["last_sign_in_at"],
             display_name=entity.get("display_name"),
             saved_event_ids=list(entity.get("saved_event_ids") or []),
+            interests=list(entity.get("interests") or []),
         )
 
     def to_entity_properties(self):
@@ -354,8 +360,27 @@ class User:
             "last_sign_in_at": self.last_sign_in_at,
             "display_name": self.display_name,
             "saved_event_ids": list(self.saved_event_ids),
+            "interests": list(self.interests),
         }
 
     def to_dict(self):
         return {"id": self.id, "email": self.email, "name": self.shown_name, "picture_url": self.picture_url,
                 "display_name": self.display_name}
+
+
+@dataclass
+class Device:
+    """A phone signed in to an account, for push notifications. `environment` is "sandbox" for builds run
+    from Xcode and "production" for TestFlight / App Store builds: APNs keeps the two apart."""
+    token: str
+    user_id: str
+    environment: str
+    updated_at: datetime
+
+    @classmethod
+    def from_entity(cls, entity):
+        return cls(token=str(entity.key.id_or_name), user_id=entity["user_id"],
+                   environment=entity.get("environment", "production"), updated_at=entity["updated_at"])
+
+    def to_entity_properties(self):
+        return {"user_id": self.user_id, "environment": self.environment, "updated_at": self.updated_at}

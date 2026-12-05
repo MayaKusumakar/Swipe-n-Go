@@ -73,6 +73,30 @@ The backend reads it at startup (`backend/services/api_keys.py`), so redeploy or
 after adding it. If it can't read the key, the startup log says
 "No Claude API key from Secret Manager".
 
+## Push notifications (off until the key is added)
+
+The app gets real iPhone notifications for chat messages and new events in a student's interests
+(`docs/API.md`, "Push notifications"). The server needs Apple's push key to send them:
+
+1. **Anant (Apple Developer account):** developer.apple.com → Account → Certificates, IDs & Profiles →
+   **Keys** → **+** → name it "Swipe-n-Go push" → tick **Apple Push Notifications service (APNs)** →
+   Continue → Register → **Download** the `.p8` file (Apple lets you download it only once) and note
+   the **Key ID** (10 characters). Never commit the `.p8` or paste it into a chat.
+2. **Store the key in Secret Manager** (whoever has access to the project), from the folder with the file:
+
+```sh
+gcloud secrets create apns-auth-key --data-file=AuthKey_XXXXXXXXXX.p8 --project=swipe-n-go-app
+gcloud secrets add-iam-policy-binding apns-auth-key --project=swipe-n-go-app \
+  --member=serviceAccount:swipe-n-go-app@appspot.gserviceaccount.com --role=roles/secretmanager.secretAccessor
+```
+
+3. In `backend/app.yaml`, set `APNS_KEY_ID` to the Key ID (it isn't secret) and redeploy. The team ID
+   (`M76UVM926F`) and bundle ID (`com.anantkatiyar.Partner`) are the defaults in `services/push_service.py`.
+
+The backend reads the key at startup (`services/api_keys.py`). If it can't, the log says "No APNs key from
+Secret Manager" and push stays off; everything else works. One key works for both builds run from Xcode
+(sandbox) and TestFlight (production). APNs is free.
+
 ## Redeploy the kill switch
 
 From `infra/budget_kill_switch/`:

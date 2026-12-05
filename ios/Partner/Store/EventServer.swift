@@ -164,6 +164,26 @@ enum EventServer {
                            body: try JSONSerialization.data(withJSONObject: ["name": name]))
     }
 
+    // MARK: Push notifications
+
+    /// This phone gets pushes for the signed-in account. `environment` is "sandbox" (run from Xcode)
+    /// or "production" (TestFlight / App Store).
+    static func registerDevice(token: String, environment: String, baseURL: URL) async throws {
+        _ = try await send("PUT", baseURL.appending(path: "api/me/devices/\(token)"),
+                           body: try JSONSerialization.data(withJSONObject: ["environment": environment]))
+    }
+
+    /// Signing out, or notifications turned off in the app.
+    static func unregisterDevice(token: String, baseURL: URL) async throws {
+        _ = try await send("DELETE", "api/me/devices/\(token)", baseURL: baseURL)
+    }
+
+    /// New events in these categories send a push.
+    static func setInterests(_ interests: [String], baseURL: URL) async throws {
+        _ = try await send("PUT", baseURL.appending(path: "api/me/interests"),
+                           body: try JSONSerialization.data(withJSONObject: ["interests": interests]))
+    }
+
     // MARK: Sign-in
 
     struct AuthConfig: Decodable { var allowedDomain: String; var devSignIn: Bool }

@@ -1,4 +1,6 @@
 import SwiftUI
+import UIKit
+import UserNotifications
 
 enum ServerStatus: Equatable {
     case off                          // no server address set
@@ -89,6 +91,7 @@ extension AppStore {
             await syncCovers(baseURL: url)
             await syncSaved(baseURL: url)
             await syncName(baseURL: url)
+            await syncPush(baseURL: url)
             await syncAttendance(baseURL: url)
             await syncChats(baseURL: url)
             if attendanceAnswers.values.contains(where: { $0.needsSync == true }) {
@@ -618,5 +621,110 @@ extension Conversation {
 private extension Array {
     func isSorted(by inOrder: (Element, Element) -> Bool) -> Bool {
         zip(self, dropFirst()).allSatisfy { inOrder($0, $1) }
+    }
+}
+
+// MARK: - Push notifications
+
+/// Real iPhone notifications, also when the app is closed: the server asks Apple to deliver them when
+/// someone writes in a plan's chat you're in, or posts an event in a category from your profile
+/// (backend/services/push_service.py). Signed-in students only, never in Demo Mode or as a guest.
+extension AppStore {
+    private static let pushTokenKey = "pushToken"
+    /// What the server was last told (token, account, interests, on/off), so a sync only calls it on a change.
+    private static let pushSentKey = "pushSent"
+    /// Asked once per launch; iOS hands back the same token unless it changed.
+    @MainActor private static var askedForPushToken = false
+
+    static var pushEnvironment: String {
+        #if DEBUG
+        "sandbox"       // run from Xcode
+        #else
+        "production"    // TestFlight and the App Store
+        #endif
+    }
+
+    private var pushToken: String? {
+        get { UserDefaults.standard.string(forKey: Self.pushTokenKey) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.pushTokenKey) }
+    }
+
+    private var wantsPush: Bool { auth.isSignedIn && !isDemoMode && notificationsEnabled }
+
+    /// Asks iOS for this phone's push token, showing the "Allow notifications?" dialog if it was never answered.
+    func registerForPushIfAllowed() async {
+        guard wantsPush, !Self.askedForPushToken else { return }
+        Self.askedForPushToken = true
+        let center = UNUserNotificationCenter.current()
+        if await center.notificationSettings().authorizationStatus == .notDetermined {
+            _ = try? await center.requestAuthorization(options: [.alert, .badge, .sound])
+        }
+        switch await center.notificationSettings().authorizationStatus {
+        case .authorized, .provisional, .ephemeral: UIApplication.shared.registerForRemoteNotifications()
+        default: break
+        }
+    }
+
+    func didReceivePushToken(_ token: String) {
+        pushToken = token
+        Task { if let url = serverURL { await syncPush(baseURL: url) } }
+    }
+
+    /// Tells the server this phone's token and your interests, or that you turned notifications off.
+    func syncPush(baseURL url: URL) async {
+        await registerForPushIfAllowed()
+        guard auth.isSignedIn, !isDemoMode, let token = pushToken, let account = auth.account else { return }
+        let interests = me.interests.map(\.rawValue)
+        let state = [token, account.id, Self.pushEnvironment, notificationsEnabled ? "on" : "off"] + interests
+        guard UserDefaults.standard.stringArray(forKey: Self.pushSentKey) != state else { return }
+        do {
+            if notificationsEnabled {
+                try await EventServer.registerDevice(token: token, environment: Self.pushEnvironment, baseURL: url)
+                try await EventServer.setInterests(interests, baseURL: url)
+            } else {
+                try await EventServer.unregisterDevice(token: token, baseURL: url)
+            }
+            UserDefaults.standard.set(state, forKey: Self.pushSentKey)
+        } catch {
+            // Tried again on the next sync.
+        }
+    }
+
+    /// Signing out: this phone stops getting the account's pushes. Needs the sign-in, so call it first.
+    func unregisterPush() async {
+        defer { UserDefaults.standard.removeObject(forKey: Self.pushSentKey) }
+        guard auth.isSignedIn, let token = pushToken, let url = serverURL else { return }
+        try? await EventServer.unregisterDevice(token: token, baseURL: url)
+    }
+
+    /// Signs out after telling the server to stop sending this phone pushes.
+    func signOut() async {
+        await unregisterPush()
+        auth.signOut()
+    }
+
+    /// A push arrived while the app is open. Fetches what it's about right away; returns false (don't show
+    /// the banner) for a message in the chat you're already reading.
+    func pushArrivedWhileOpen(_ push: PushInfo) -> Bool {
+        Task { await syncWithServer() }
+        guard push.kind == .message, let eventID = push.eventID, let open = openConversationID,
+              let convo = conversation(open), let aid = convo.activityID else { return true }
+        return activity(aid)?.serverID != eventID
+    }
+
+    /// A push was tapped: open that plan's chat, or that event.
+    func openFromPush(_ push: PushInfo) {
+        guard let eventID = push.eventID else { return }
+        Task {
+            if !activities.contains(where: { $0.serverID == eventID }) { await syncWithServer() }
+            guard let plan = activities.first(where: { $0.serverID == eventID }) else { return }
+            switch push.kind {
+            case .message:
+                selectedTab = .chats
+                requestedChat = groupConversation(for: plan)
+            case .event, nil:
+                requestedActivity = plan
+            }
+        }
     }
 }

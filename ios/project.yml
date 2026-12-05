@@ -8,7 +8,7 @@ settings:
   base:
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "5"
+    CURRENT_PROJECT_VERSION: "6"
 targets:
   Partner:
     type: application
@@ -17,6 +17,7 @@ targets:
       - path: Partner
         excludes:
           - Info.plist
+          - Partner.entitlements
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.anantkatiyar.Partner
@@ -24,6 +25,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: Partner/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Partner/Partner.entitlements
         INFOPLIST_KEY_CFBundleDisplayName: Swipe-n-Go
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_UILaunchScreen_Generation: YES

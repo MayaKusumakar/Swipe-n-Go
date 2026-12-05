@@ -49,6 +49,7 @@ final class AppStore {
     var showProfile = false                   // Profile sheet, opened from the top-right avatar
     var openConversationID: UUID?
     var requestedChat: UUID?                  // set to deep-link into a conversation
+    var requestedActivity: Activity?          // set to open an event's details (from a push)
     var attendancePrompt: Activity?           // the plan the "Did you attend?" popup is asking about
     private(set) var swipeHistory: [(UUID, SwipeAction)] = []
 
