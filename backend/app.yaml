@@ -20,7 +20,7 @@ env_variables:
   EXPERIMENTS: "event_parse"
   # Push notifications: the Key ID of the APNs key (not secret; the key itself is the Secret Manager
   # secret `apns-auth-key`, see infra/README.md). Push stays off while this is empty.
-  APNS_KEY_ID: ""
+  APNS_KEY_ID: "22764AQJ65"
   # No DATASTORE_NAMESPACE: the live app uses the default namespace, which has no seeded
   # sample events (2026-11-25). scripts/seed_dev_events.py writes only to "dev".
 
