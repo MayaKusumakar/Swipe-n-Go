@@ -1,7 +1,10 @@
 import SwiftUI
+import UIKit
+import UserNotifications
 
 @main
 struct PartnerApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var store = AppStore()
 
     var body: some Scene {
@@ -9,7 +12,54 @@ struct PartnerApp: App {
             RootView()
                 .environment(store)
                 .tint(Brand.accent)
+                .onAppear { appDelegate.store = store }
         }
+    }
+}
+
+/// Push notifications (see AppStore+Server.swift, "Push notifications"): receives this phone's APNs token,
+/// decides whether a push shows while the app is open, and opens the right screen when one is tapped.
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    weak var store: AppStore?
+
+    func application(_ application: UIApplication,
+                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        return true
+    }
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        let token = deviceToken.map { String(format: "%02x", $0) }.joined()
+        Task { @MainActor in self.store?.didReceivePushToken(token) }
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        print("Push registration failed: \(error.localizedDescription)")
+    }
+
+    /// While the app is open: show it, unless it's a message in the chat you're looking at.
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+        let push = PushInfo(notification.request.content.userInfo)
+        let show = await MainActor.run { self.store?.pushArrivedWhileOpen(push) ?? true }
+        return show ? [.banner, .list, .sound] : []
+    }
+
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
+        let push = PushInfo(response.notification.request.content.userInfo)
+        await MainActor.run { self.store?.openFromPush(push) }
+    }
+}
+
+/// What the server puts next to the alert (backend/services/push_service.py).
+struct PushInfo: Sendable {
+    enum Kind: String, Sendable { case message, event }
+    let kind: Kind?
+    let eventID: String?
+
+    init(_ userInfo: [AnyHashable: Any]) {
+        kind = (userInfo["type"] as? String).flatMap(Kind.init(rawValue:))
+        eventID = userInfo["event_id"] as? String
     }
 }
 
@@ -128,6 +178,10 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $store.showPlanner) { PlannerView(initialQuery: store.debugPlannerQuery) }
         .sheet(isPresented: $store.showProfile) { ProfileView() }
+        // Tapping a "new event" push opens that event.
+        .sheet(item: $store.requestedActivity) { activity in
+            NavigationStack { ActivityDetailView(activity: activity, isSheet: true) }
+        }
         // After a plan you joined: "Did you attend?", one plan at a time.
         .sheet(item: $store.attendancePrompt, onDismiss: {
             if let plan = attendanceShown { store.finishAttendancePrompt(plan) }

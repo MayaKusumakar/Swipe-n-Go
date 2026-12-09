@@ -9,7 +9,7 @@ Goal: $0, hard-stopped. Never click "Activate full account" / "Upgrade" in Billi
 - App Engine app (`us-west2`) and Firestore in **Datastore mode** (`(default)` database).
 - Free-tier caps in `backend/app.yaml`: one F1 instance at most.
 - Per-user request limits in the backend (`backend/services/rate_limiter.py`, listed in `docs/API.md`).
-- Budget **"Swipe-n-Go $1 cap (swipe-n-go-app)"** on the project's billing account (Billing → Budgets),
+- Budget **"Swipe-n-Go $10 cap (swipe-n-go-app)"** (raised from $1 on 2026-11-25, for ~20 testers) on the project's billing account (Billing → Budgets),
   scoped to this project. It counts cost *before* trial credits. Emails billing admins at 50%,
   90%, 100%, and sends every update to the Pub/Sub topic `budget-alerts`.
 - **Kill switch** (`budget_kill_switch/`): a Cloud Run function on `budget-alerts`. When cost
@@ -17,7 +17,7 @@ Goal: $0, hard-stopped. Never click "Activate full account" / "Upgrade" in Billi
   and everything else that costs money. It runs as the `budget-kill-switch` service account,
   which has only `roles/billing.projectManager` (and `roles/run.invoker` for the trigger).
 
-Budget data lags real usage by hours, so the cap is "stops soon after $1", not to the cent.
+Budget data lags real usage by hours, so the cap is "stops soon after $10", not to the cent.
 The kill switch doesn't cover the Claude API: Anthropic bills separately (see below).
 
 The project is in the university's Google Cloud organization. A new project there takes a few
@@ -72,6 +72,30 @@ To replace the key later, add a new version the same way with
 The backend reads it at startup (`backend/services/api_keys.py`), so redeploy or restart
 after adding it. If it can't read the key, the startup log says
 "No Claude API key from Secret Manager".
+
+## Push notifications (off until the key is added)
+
+The app gets real iPhone notifications for chat messages and new events in a student's interests
+(`docs/API.md`, "Push notifications"). The server needs Apple's push key to send them:
+
+1. **Anant (Apple Developer account):** developer.apple.com → Account → Certificates, IDs & Profiles →
+   **Keys** → **+** → name it "Swipe-n-Go push" → tick **Apple Push Notifications service (APNs)** →
+   Continue → Register → **Download** the `.p8` file (Apple lets you download it only once) and note
+   the **Key ID** (10 characters). Never commit the `.p8` or paste it into a chat.
+2. **Store the key in Secret Manager** (whoever has access to the project), from the folder with the file:
+
+```sh
+gcloud secrets create apns-auth-key --data-file=AuthKey_XXXXXXXXXX.p8 --project=swipe-n-go-app
+gcloud secrets add-iam-policy-binding apns-auth-key --project=swipe-n-go-app \
+  --member=serviceAccount:swipe-n-go-app@appspot.gserviceaccount.com --role=roles/secretmanager.secretAccessor
+```
+
+3. In `backend/app.yaml`, set `APNS_KEY_ID` to the Key ID (it isn't secret) and redeploy. The team ID
+   (`M76UVM926F`) and bundle ID (`com.anantkatiyar.Partner`) are the defaults in `services/push_service.py`.
+
+The backend reads the key at startup (`services/api_keys.py`). If it can't, the log says "No APNs key from
+Secret Manager" and push stays off; everything else works. One key works for both builds run from Xcode
+(sandbox) and TestFlight (production). APNs is free.
 
 ## Redeploy the kill switch
 

@@ -10,7 +10,15 @@ COVER_KIND = "Cover"
 ATTENDEE_KIND = "Attendee"
 # Left behind when a host deletes an event, so its guests can be told (GET /api/events/cancelled).
 CANCELLED_KIND = "CancelledEvent"
+# A plan's group chat: messages are child entities of their event (GET/POST /api/events/<id>/messages).
+MESSAGE_KIND = "Message"
 USER_KIND = "User"
+# A phone that gets push notifications, keyed by its APNs device token (PUT /api/me/devices/<token>).
+DEVICE_KIND = "Device"
+
+# Message.kind values.
+MESSAGE_TEXT = "text"
+MESSAGE_SYSTEM = "system"
 
 # Attendee.status values.
 PENDING = "pending"
@@ -209,6 +217,57 @@ class Attendee:
 
 
 @dataclass
+class Message:
+    """One message in a plan's group chat. The id is "<13-digit Unix ms>-<8 hex>", so sorting by
+    key is sorting by time: reading "everything after id X" needs only Datastore's built-in index.
+    `client_id` is the app's own id for the message, so a retried send isn't stored twice."""
+    id: str
+    event_id: str
+    sender_id: str
+    sender_name: str
+    text: str
+    created_at: datetime
+    client_id: str | None = None
+    # "text", or "system" for the lines the server adds itself ("Maya joined the plan").
+    kind: str = MESSAGE_TEXT
+
+    @classmethod
+    def from_entity(cls, entity):
+        return cls(
+            id=entity.key.id_or_name,
+            event_id=str(entity.key.parent.id_or_name),
+            sender_id=entity.get("sender_id", ""),
+            sender_name=entity.get("sender_name", ""),
+            text=entity.get("text", ""),
+            created_at=entity["created_at"],
+            client_id=entity.get("client_id"),
+            kind=entity.get("kind", MESSAGE_TEXT),
+        )
+
+    def to_entity_properties(self):
+        return {
+            "kind": self.kind,
+            "sender_id": self.sender_id,
+            "sender_name": self.sender_name,
+            "text": self.text,
+            "created_at": self.created_at,
+            "client_id": self.client_id,
+        }
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "sender_id": self.sender_id,
+            "sender_name": self.sender_name,
+            "text": self.text,
+            # Always milliseconds (".123"): iOS's ISO-8601 parser doesn't take microseconds.
+            "created_at": self.created_at.isoformat(timespec="milliseconds"),
+            "client_id": self.client_id,
+            "kind": self.kind,
+        }
+
+
+@dataclass
 class Cancellation:
     """A deleted event, kept small so the people who joined or asked to join find out.
     Keyed by the event id; `attendee_ids` is a list property, so "cancellations for me" is
@@ -270,6 +329,9 @@ class User:
     display_name: str | None = None
     # Events saved for later, newest last. Kept on the account so every device sees them.
     saved_event_ids: list[str] = field(default_factory=list)
+    # Categories picked in the app's profile ("sports", "tech", ...). Indexed, so a new event can find
+    # who to notify (PUT /api/me/interests).
+    interests: list[str] = field(default_factory=list)
 
     @property
     def shown_name(self):
@@ -286,6 +348,7 @@ class User:
             last_sign_in_at=entity["last_sign_in_at"],
             display_name=entity.get("display_name"),
             saved_event_ids=list(entity.get("saved_event_ids") or []),
+            interests=list(entity.get("interests") or []),
         )
 
     def to_entity_properties(self):
@@ -297,8 +360,27 @@ class User:
             "last_sign_in_at": self.last_sign_in_at,
             "display_name": self.display_name,
             "saved_event_ids": list(self.saved_event_ids),
+            "interests": list(self.interests),
         }
 
     def to_dict(self):
         return {"id": self.id, "email": self.email, "name": self.shown_name, "picture_url": self.picture_url,
                 "display_name": self.display_name}
+
+
+@dataclass
+class Device:
+    """A phone signed in to an account, for push notifications. `environment` is "sandbox" for builds run
+    from Xcode and "production" for TestFlight / App Store builds: APNs keeps the two apart."""
+    token: str
+    user_id: str
+    environment: str
+    updated_at: datetime
+
+    @classmethod
+    def from_entity(cls, entity):
+        return cls(token=str(entity.key.id_or_name), user_id=entity["user_id"],
+                   environment=entity.get("environment", "production"), updated_at=entity["updated_at"])
+
+    def to_entity_properties(self):
+        return {"user_id": self.user_id, "environment": self.environment, "updated_at": self.updated_at}

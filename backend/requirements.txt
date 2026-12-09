@@ -5,3 +5,5 @@ anthropic==2.8.0
 pydantic==2.14.3
 python-dotenv==1.2.4
 google-cloud-secret-manager==2.32.0
+httpx[http2]==0.28.1
+PyJWT[crypto]==2.10.1

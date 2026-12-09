@@ -27,9 +27,10 @@ class UserRepository:
             created_at = existing["created_at"] if existing is not None else now
             display_name = existing.get("display_name") if existing is not None else None
             saved = list(existing.get("saved_event_ids") or []) if existing is not None else []
+            interests = list(existing.get("interests") or []) if existing is not None else []
             user = User(id=user_id, email=email, name=name, picture_url=picture_url,
                         created_at=created_at, last_sign_in_at=now, display_name=display_name,
-                        saved_event_ids=saved)
+                        saved_event_ids=saved, interests=interests)
             entity = datastore.Entity(key=key)
             entity.update(user.to_entity_properties())
             self.client.put(entity)
@@ -46,6 +47,17 @@ class UserRepository:
     def set_saved(self, user_id, event_id, saved, now, email="", name=""):
         """Adds or removes one saved event (idempotent). Returns the user."""
         return self._update(user_id, now, email, name, lambda user: with_saved(user, event_id, saved))
+
+    def set_interests(self, user_id, interests, now, email="", name=""):
+        """Replaces the categories picked in the app's profile. Returns the user."""
+        return self._update(user_id, now, email, name, lambda user: replace(user, interests=list(interests)))
+
+    def user_ids_interested_in(self, category, limit):
+        """Accounts that picked `category`: one keys-only query on the built-in index for `interests`."""
+        query = self.client.query(kind=USER_KIND)
+        query.add_filter(filter=datastore.query.PropertyFilter("interests", "=", category))
+        query.keys_only()
+        return [str(entity.key.id_or_name) for entity in query.fetch(limit=limit)]
 
     def _update(self, user_id, now, email, name, change):
         key = self.client.key(USER_KIND, user_id)
@@ -95,6 +107,13 @@ class InMemoryUserRepository:
 
     def set_saved(self, user_id, event_id, saved, now, email="", name=""):
         return self._update(user_id, now, email, name, lambda user: with_saved(user, event_id, saved))
+
+    def set_interests(self, user_id, interests, now, email="", name=""):
+        return self._update(user_id, now, email, name, lambda user: replace(user, interests=list(interests)))
+
+    def user_ids_interested_in(self, category, limit):
+        with self._lock:
+            return [u.id for u in self._users.values() if category in u.interests][:limit]
 
     def _update(self, user_id, now, email, name, change):
         with self._lock:

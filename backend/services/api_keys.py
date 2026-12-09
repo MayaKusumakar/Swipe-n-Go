@@ -35,3 +35,23 @@ def load_anthropic_key(access_secret=_access_secret):
         return False
     os.environ["ANTHROPIC_API_KEY"] = key
     return True
+
+
+APNS_SECRET_NAME = "apns-auth-key"
+
+
+def load_apns_key(access_secret=_access_secret):
+    """Sets APNS_AUTH_KEY (the .p8 push key's text) from Secret Manager. Only on App Engine, and only if
+    it isn't set already. No secret means push notifications stay off. Returns True if a key was loaded."""
+    if os.environ.get("APNS_AUTH_KEY") or not os.environ.get("GAE_ENV"):
+        return False
+    project = os.environ.get("GOOGLE_CLOUD_PROJECT")
+    try:
+        key = access_secret(f"projects/{project}/secrets/{APNS_SECRET_NAME}/versions/latest").strip()
+    except Exception as e:  # noqa: BLE001 - no secret (the default) or no access: push stays off
+        log.warning("No APNs key from Secret Manager (%s); push notifications stay off.", type(e).__name__)
+        return False
+    if not key:
+        return False
+    os.environ["APNS_AUTH_KEY"] = key
+    return True

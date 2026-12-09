@@ -108,7 +108,7 @@ private struct ProfileContent: View {
                     } label: {
                         Label(account.mode == .dev ? "Dev sign-in" : "UC Davis Google", systemImage: "person.crop.circle.badge.checkmark")
                     }
-                    Button(role: .destructive) { store.auth.signOut() } label: {
+                    Button(role: .destructive) { Task { await store.signOut() } } label: {
                         Label("Sign out", systemImage: "rectangle.portrait.and.arrow.right")
                     }
                 } header: {
@@ -167,7 +167,9 @@ private struct ProfileContent: View {
         }
         .sheet(isPresented: $showEdit) { EditProfileView() }
         .confirmationDialog("Reset Swipe-n-Go?", isPresented: $confirmReset, titleVisibility: .visible) {
-            Button("Sign out & reset", role: .destructive) { store.resetEverything() }
+            Button("Sign out & reset", role: .destructive) {
+                Task { await store.unregisterPush(); store.resetEverything() }
+            }
         } message: {
             Text("This clears your profile, plans and chats on this device.")
         }
